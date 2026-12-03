@@ -62,7 +62,7 @@ def get_button(request: Request):
 
 @app.get('/oauth/callback/easyVerein')
 def get_response_from_stack_exchange(request: Request, code: str = "", error: str = "", state: str = ""):
-    # Protects against CSRF: the state must match the one we sent to easyVerein for this browser
+    # The state must match the one sent to easyVerein for this browser
     expected_state = request.cookies.get(state_cookie, "")
     if not state or not secrets.compare_digest(state, expected_state) or state not in pending_logins:
         return HTMLResponse("<h1>Invalid state</h1>", status_code=400)
