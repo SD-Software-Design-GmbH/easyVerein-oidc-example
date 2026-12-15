@@ -1,6 +1,6 @@
 # easyVerein OpenID-Connect-Beispiel
 
-Mitglieder melden sich mit ihrem [easyVerein](https://easyverein.com)-Zugang in deiner Anwendung an. Das Beispiel nutzt Python, [FastAPI](https://fastapi.tiangolo.com) und [Authlib](https://docs.authlib.org).
+Mitglieder melden sich mit ihrem [easyVerein](https://easyverein.com)-Zugang in deiner Anwendung an. Das Beispiel nutzt Python und [FastAPI](https://fastapi.tiangolo.com) und zeigt jeden Schritt der Anmeldung im Code.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -37,11 +37,13 @@ Für eine andere Adresse setzt du `base_url`, zum Beispiel `https://login.exampl
 
 ## Ablauf der Anmeldung
 
-1. `/oauth/login` leitet das Mitglied zu easyVerein weiter.
-2. easyVerein leitet mit einem Code auf `/oauth/callback/easyVerein` zurück. Authlib tauscht den Code gegen Tokens und prüft dabei die Antwort.
-3. Das Beispiel liest mit dem Access-Token die Mitgliedsnummer aus der REST-API. Dafür ist der Scope `myself` nötig.
+1. `/oauth/login` merkt sich `state` und den `code_verifier` für PKCE in der Session und leitet das Mitglied zu easyVerein weiter.
+2. easyVerein leitet mit `code` und `state` auf `/oauth/callback/easyVerein` zurück. Das Beispiel prüft `state` und tauscht den Code am Token-Endpunkt gegen ein Access-Token.
+3. Mit dem Access-Token liest es die Claims vom Userinfo-Endpunkt und die Mitgliedsnummer aus der REST-API. Für die REST-API ist der Scope `myself` nötig.
 4. Die Daten des Mitglieds liegen im Arbeitsspeicher, der Browser bekommt nur ein signiertes Session-Cookie. Eine echte Anwendung speichert die Anmeldung in ihrer Datenbank und ordnet Mitglieder über `sub` zu, nicht über die E-Mail-Adresse.
-5. `/oauth/logout` beendet die Sitzung hier und bei easyVerein. Das Mitglied wird dabei auch in den anderen Anwendungen des Vereins abgemeldet.
+5. `/oauth/logout` beendet die Sitzung hier und bei easyVerein. easyVerein widerruft dabei auch die Tokens des Mitglieds für die anderen Anwendungen des Vereins.
+
+Das ID-Token aus der Antwort des Token-Endpunkts wertet das Beispiel nicht aus, es holt die Daten direkt bei easyVerein. Nutzt deine Anwendung das ID-Token, prüfe Signatur, `iss`, `aud` und `exp`. Das übernimmt jede OpenID-Connect-Bibliothek.
 
 Alle Endpunkte stehen im [Discovery-Dokument](https://easyverein.com/oauth2/.well-known/openid-configuration). Scopes, Claims und Fehlerfälle beschreibt die [Dokumentation](https://docs.easyverein.com/sso/).
 

@@ -1,4 +1,3 @@
-authlib>=1.9
 fastapi[standard]>=0.168
-httpx2>=2.18
 itsdangerous>=2.2
+requests>=2.32
