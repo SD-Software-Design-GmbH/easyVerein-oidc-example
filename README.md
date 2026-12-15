@@ -1,26 +1,26 @@
-# easyVerein OpenID Connect example
+# easyVerein OpenID-Connect-Beispiel
 
-Let members sign in to your application with their [easyVerein](https://easyverein.com) account. This example uses Python, [FastAPI](https://fastapi.tiangolo.com) and [Authlib](https://docs.authlib.org).
+Mitglieder melden sich mit ihrem [easyVerein](https://easyverein.com)-Zugang in deiner Anwendung an. Das Beispiel nutzt Python, [FastAPI](https://fastapi.tiangolo.com) und [Authlib](https://docs.authlib.org).
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## Register the application
+## Anwendung registrieren
 
-An admin of the club creates the application in easyVerein under [Einstellungen → Integrationen → Identity Provider / SSO](https://easyverein.com/app/settings/identityprovider/):
+Ein Admin des Vereins legt die Anwendung in easyVerein unter [Einstellungen → Integrationen → Identity Provider / SSO](https://easyverein.com/app/settings/identityprovider/) an:
 
-| Field | Value |
+| Feld | Wert |
 |---|---|
 | Redirect URIs | `http://localhost:8090/oauth/callback/easyVerein` |
 | Post-logout redirect URIs | `http://localhost:8090/` |
 | Client-Type | `Confidential` |
-| OpenID Connect | enabled |
+| OpenID Connect | aktiviert |
 | Erlaubte Scopes | `openid`, `profile`, `myself` |
 
-Copy the client secret before you save, easyVerein shows it only once.
+Kopiere das Client Secret vor dem Speichern, easyVerein zeigt es nur einmal an.
 
-## Run the example
+## Beispiel starten
 
-You need Python 3.11 or newer.
+Benötigt Python 3.11 oder neuer.
 
 ```bash
 python3 -m venv .venv
@@ -31,20 +31,20 @@ export client_secret="..."
 fastapi dev main.py --port 8090
 ```
 
-Open `http://localhost:8090` in Firefox. Chromium-based browsers only return from easyVerein to addresses with `https:`.
+Öffne `http://localhost:8090` in Firefox. Chromium-basierte Browser leiten von easyVerein nur auf Adressen mit `https:` zurück.
 
-To run it under another address, set `base_url`, for example `https://login.example.org`, and register the redirect URIs with that address.
+Für eine andere Adresse setzt du `base_url`, zum Beispiel `https://login.example.org`, und registrierst die Redirect URIs mit dieser Adresse.
 
-## What happens during the sign-in
+## Ablauf der Anmeldung
 
-1. `/oauth/login` sends the member to easyVerein, with `state`, `nonce` and a PKCE code challenge.
-2. easyVerein returns to `/oauth/callback/easyVerein` with a code. Authlib checks the `state`, exchanges the code for tokens and validates the ID token: signature, issuer, audience, expiry and `nonce`.
-3. The example reads the membership number from the REST API with the access token. This needs the scope `myself`.
-4. The member is kept in memory, the browser only gets a signed session cookie. A real application stores the sign-in in its own database and identifies members by `sub`, not by email address.
-5. `/oauth/logout` ends the session here and at easyVerein. This also signs the member out of the club's other applications.
+1. `/oauth/login` leitet das Mitglied zu easyVerein weiter, mit `state`, `nonce` und PKCE.
+2. easyVerein leitet mit einem Code auf `/oauth/callback/easyVerein` zurück. Authlib prüft `state`, tauscht den Code gegen Tokens und prüft das ID-Token: Signatur, Aussteller, Empfänger, Ablaufzeit und `nonce`.
+3. Das Beispiel liest mit dem Access-Token die Mitgliedsnummer aus der REST-API. Dafür ist der Scope `myself` nötig.
+4. Die Daten des Mitglieds liegen im Arbeitsspeicher, der Browser bekommt nur ein signiertes Session-Cookie. Eine echte Anwendung speichert die Anmeldung in ihrer Datenbank und ordnet Mitglieder über `sub` zu, nicht über die E-Mail-Adresse.
+5. `/oauth/logout` beendet die Sitzung hier und bei easyVerein. Das Mitglied wird dabei auch in den anderen Anwendungen des Vereins abgemeldet.
 
-All endpoints come from the [discovery document](https://easyverein.com/oauth2/.well-known/openid-configuration). Scopes, claims and error cases are described in the [documentation](https://docs.easyverein.com/sso/) (German).
+Alle Endpunkte stehen im [Discovery-Dokument](https://easyverein.com/oauth2/.well-known/openid-configuration). Scopes, Claims und Fehlerfälle beschreibt die [Dokumentation](https://docs.easyverein.com/sso/).
 
 ---
 
-[easyVerein](https://easyverein.com) is a product of [SD Software-Design GmbH](https://software-design.de) · [MIT License](LICENSE)
+[easyVerein](https://easyverein.com) ist ein Produkt der [SD Software-Design GmbH](https://software-design.de) · [MIT-Lizenz](LICENSE)

@@ -1,25 +1,25 @@
 {% extends "base.html" %}
 {% block content %}
 {% if member %}
-<h1>Hello {{ member.name }}</h1>
+<h1>Hallo {{ member.name }}</h1>
 <dl>
-    <dt>Member ID</dt>
+    <dt>Mitglieds-ID</dt>
     <dd>{{ member.id }}</dd>
-    <dt>Membership number</dt>
-    <dd>{{ member.membership_number or "none" }}</dd>
-    <dt>Email</dt>
-    <dd>{{ member.email or "none" }}</dd>
-    <dt>Groups</dt>
-    <dd>{{ member.groups | join(", ") or "none" }}</dd>
+    <dt>Mitgliedsnummer</dt>
+    <dd>{{ member.membership_number or "keine" }}</dd>
+    <dt>E-Mail-Adresse</dt>
+    <dd>{{ member.email or "keine" }}</dd>
+    <dt>Gruppen</dt>
+    <dd>{{ member.groups | join(", ") or "keine" }}</dd>
 </dl>
 <form method="post" action="/oauth/logout">
-    <button class="button">Sign out</button>
+    <button class="button">Abmelden</button>
 </form>
 {% else %}
-<h1>Sign in</h1>
+<h1>Anmelden</h1>
 <a class="button" href="/oauth/login">
     <img src="https://easyverein.com/static/favicon/android-chrome-192x192.png" alt="" width="24" height="24">
-    Sign in with easyVerein
+    Mit easyVerein anmelden
 </a>
 {% endif %}
 {% endblock %}
