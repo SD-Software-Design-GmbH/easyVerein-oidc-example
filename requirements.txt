@@ -1,2 +1,3 @@
-fastapi[standard]>=0.108
-requests
+fastapi[standard]>=0.168
+itsdangerous>=2.2
+requests>=2.32
