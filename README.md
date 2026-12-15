@@ -37,8 +37,8 @@ Für eine andere Adresse setzt du `base_url`, zum Beispiel `https://login.exampl
 
 ## Ablauf der Anmeldung
 
-1. `/oauth/login` leitet das Mitglied zu easyVerein weiter, mit `state`, `nonce` und PKCE.
-2. easyVerein leitet mit einem Code auf `/oauth/callback/easyVerein` zurück. Authlib prüft `state`, tauscht den Code gegen Tokens und prüft das ID-Token: Signatur, Aussteller, Empfänger, Ablaufzeit und `nonce`.
+1. `/oauth/login` leitet das Mitglied zu easyVerein weiter.
+2. easyVerein leitet mit einem Code auf `/oauth/callback/easyVerein` zurück. Authlib tauscht den Code gegen Tokens und prüft dabei die Antwort.
 3. Das Beispiel liest mit dem Access-Token die Mitgliedsnummer aus der REST-API. Dafür ist der Scope `myself` nötig.
 4. Die Daten des Mitglieds liegen im Arbeitsspeicher, der Browser bekommt nur ein signiertes Session-Cookie. Eine echte Anwendung speichert die Anmeldung in ihrer Datenbank und ordnet Mitglieder über `sub` zu, nicht über die E-Mail-Adresse.
 5. `/oauth/logout` beendet die Sitzung hier und bei easyVerein. Das Mitglied wird dabei auch in den anderen Anwendungen des Vereins abgemeldet.
